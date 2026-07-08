@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelmounaim Sadallah — Electronics & Embedded Systems Engineer</title>
+<meta name="description" content="Portfolio of Abdelmounaim Sadallah, Electronics and Embedded Systems Engineer specializing in IoT, control systems, and industrial instrumentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f0d;
+    --bg-elevated:#101715;
+    --bg-card:#0d1412;
+    --text:#eceeec;
+    --text-muted:#8fa39a;
+    --text-faint:#5c6a64;
+    --accent:#4ce0a0;
+    --accent-dim:#2f8a63;
+    --copper:#e3a34d;
+    --line: rgba(76,224,160,0.16);
+    --line-strong: rgba(76,224,160,0.35);
+    --radius: 3px;
+    --maxw: 1080px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--text);
+  }
+
+  a{color:var(--accent); text-decoration:none;}
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    margin-bottom:1.1rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 1.5rem;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(10,15,13,0.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:0.55rem;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    color:var(--text);
+  }
+  .logo svg{ display:block; }
+  .logo .dim{ color:var(--text-muted); font-weight:400; }
+
+  .nav-links{
+    display:none;
+    gap:2rem;
+    list-style:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+  }
+  .nav-links a{
+    color:var(--text-muted);
+    position:relative;
+    padding:0.3rem 0;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--accent);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-toggle{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:22px; height:2px;
+    background:var(--text);
+    display:block;
+    transition:transform 0.25s ease, opacity 0.25s ease;
+  }
+  .nav-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{
+    display:none;
+    position:fixed;
+    top:64px; left:0; right:0;
+    background:var(--bg-elevated);
+    border-bottom:1px solid var(--line);
+    padding:1rem 1.5rem 1.5rem;
+    z-index:99;
+  }
+  .mobile-menu.open{ display:block; }
+  .mobile-menu a{
+    display:block;
+    padding:0.8rem 0;
+    color:var(--text-muted);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.9rem;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{ border-bottom:none; }
+
+  @media (min-width:800px){
+    .nav-links{ display:flex; }
+    .nav-toggle{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding-top:64px;
+  }
+  .hero-wave{
+    position:absolute;
+    left:0; right:0; bottom:18%;
+    height:180px;
+    z-index:0;
+    opacity:0.9;
+    pointer-events:none;
+  }
+  .hero-wave path{
+    stroke-dasharray:2400;
+    stroke-dashoffset:2400;
+    animation:draw 2.6s ease forwards 0.3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .hero-content{ position:relative; z-index:1; max-width:720px; }
+  .hero-content h1{
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+    line-height:1.08;
+    margin-bottom:1rem;
+  }
+  .hero-content h1 .accent{ color:var(--accent); }
+  .hero-role{
+    font-size:clamp(1rem, 2.4vw, 1.25rem);
+    color:var(--text-muted);
+    margin-bottom:1.4rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .hero-pitch{
+    font-size:1.05rem;
+    color:var(--text-muted);
+    max-width:540px;
+    margin-bottom:2.2rem;
+  }
+  .hero-ctas{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    padding:0.85rem 1.5rem;
+    border-radius:var(--radius);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    border:1px solid var(--line-strong);
+    transition:all 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#06120d;
+    border-color:var(--accent);
+    font-weight:500;
+  }
+  .btn-primary:hover{ background:#66e8b0; transform:translateY(-2px); }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    padding:6rem 0;
+    position:relative;
+    z-index:1;
+  }
+  section > .wrap{ position:relative; }
+
+  .section-head{ margin-bottom:2.8rem; }
+  .section-head h2{ font-size:clamp(1.6rem,3.5vw,2.2rem); }
+
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg, var(--line-strong), transparent);
+    margin:0 auto;
+    max-width:var(--maxw);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    gap:2.5rem;
+    grid-template-columns:1fr;
+  }
+  .about-bio p{ color:var(--text-muted); margin-bottom:1rem; max-width:640px; }
+  .about-bio .location{
+    margin-top:1.4rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    color:var(--text-faint);
+  }
+
+  .edu-list{ list-style:none; }
+  .edu-item{
+    border-left:2px solid var(--line-strong);
+    padding:0.2rem 0 1.4rem 1.2rem;
+    position:relative;
+  }
+  .edu-item::before{
+    content:"";
+    position:absolute;
+    left:-5px; top:6px;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .edu-item:last-child{ padding-bottom:0.2rem; }
+  .edu-item h3{ font-size:1rem; margin-bottom:0.2rem; }
+  .edu-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--copper);
+    margin-bottom:0.5rem;
+    display:block;
+  }
+  .edu-item p{ color:var(--text-muted); font-size:0.92rem; }
+
+  @media (min-width:820px){
+    .about-grid{ grid-template-columns:1.1fr 0.9fr; }
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{
+    position:relative;
+    padding-left:1.6rem;
+    border-left:2px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:3rem;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-1.72rem; top:0.35rem;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--accent);
+  }
+  .tl-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--copper);
+    display:block;
+    margin-bottom:0.35rem;
+  }
+  .tl-item h3{ font-size:1.15rem; margin-bottom:0.1rem; }
+  .tl-org{
+    color:var(--text-muted);
+    font-size:0.92rem;
+    margin-bottom:0.8rem;
+    display:block;
+  }
+  .tl-item ul{
+    list-style:none;
+    color:var(--text-muted);
+    font-size:0.95rem;
+  }
+  .tl-item li{
+    padding-left:1.1rem;
+    position:relative;
+    margin-bottom:0.45rem;
+  }
+  .tl-item li::before{
+    content:"›";
+    position:absolute;
+    left:0; top:0;
+    color:var(--accent);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{
+    display:grid;
+    gap:1.5rem;
+    grid-template-columns:1fr;
+  }
+  @media (min-width:760px){
+    .project-grid{ grid-template-columns:1fr 1fr; }
+  }
+  .project-card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.8rem;
+    transition:border-color 0.25s ease, transform 0.25s ease;
+  }
+  .project-card:hover{
+    border-color:var(--line-strong);
+    transform:translateY(-4px);
+  }
+  .project-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--accent);
+    letter-spacing:0.04em;
+    display:block;
+    margin-bottom:0.7rem;
+  }
+  .project-card h3{ font-size:1.15rem; margin-bottom:0.7rem; }
+  .project-card p{ color:var(--text-muted); font-size:0.93rem; margin-bottom:1rem; }
+  .stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+  }
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    padding:0.3rem 0.6rem;
+    border:1px solid var(--line-strong);
+    border-radius:2px;
+    color:var(--text-muted);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    gap:1.2rem;
+    grid-template-columns:1fr;
+  }
+  @media (min-width:640px){
+    .skills-grid{ grid-template-columns:1fr 1fr; }
+  }
+  .skill-module{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.4rem 1.6rem;
+    background:var(--bg-card);
+  }
+  .skill-module h3{
+    font-size:0.85rem;
+    font-family:'JetBrains Mono', monospace;
+    color:var(--copper);
+    margin-bottom:0.9rem;
+    font-weight:500;
+    letter-spacing:0.03em;
+  }
+  .skill-module .stack .chip{ color:var(--text); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    padding:2.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.6rem;
+  }
+  @media (min-width:700px){
+    .contact-box{ flex-direction:row; align-items:center; justify-content:space-between; }
+  }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:0.9rem;
+  }
+  .contact-links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.95rem;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .contact-links a:hover{ color:var(--accent); }
+  .contact-links .label{ color:var(--text-faint); font-size:0.78rem; display:block; margin-bottom:0.15rem;}
+
+  footer{
+    padding:2.5rem 0 3rem;
+    text-align:center;
+    color:var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    position:relative;
+    z-index:1;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="2.4" fill="#4ce0a0"/>
+        <path d="M11 2V8.6M11 13.4V20M2 11H8.6M13.4 11H20" stroke="#4ce0a0" stroke-width="1.4"/>
+        <circle cx="11" cy="2" r="1.3" fill="#4ce0a0"/>
+        <circle cx="11" cy="20" r="1.3" fill="#4ce0a0"/>
+        <circle cx="2" cy="11" r="1.3" fill="#4ce0a0"/>
+        <circle cx="20" cy="11" r="1.3" fill="#4ce0a0"/>
+      </svg>
+      A. Sadallah <span class="dim">/ EEE</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <svg class="hero-wave" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,90 L120,90 L145,90 L165,25 L190,155 L215,90 L260,90 L290,60 L320,120 L350,90 L420,90 L450,45 L480,135 L510,90 L600,90 L630,70 L660,110 L690,90 L1000,90"
+        fill="none" stroke="#4ce0a0" stroke-width="1.6" opacity="0.55"/>
+    </svg>
+    <div class="wrap hero-content">
+      <p class="eyebrow">ELECTRONICS &amp; EMBEDDED SYSTEMS</p>
+      <h1>Abdelmounaim <span class="accent">Sadallah</span></h1>
+      <p class="hero-role">Electronics &amp; Embedded Systems Engineer</p>
+      <p class="hero-pitch">I design and troubleshoot the control systems, sensors, and firmware that keep industrial equipment reliable — from signal to dashboard.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">ABOUT</p>
+        <h2>Background</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-bio reveal">
+          <p>I'm an engineering graduate in electronics and embedded systems, focused on control system programming, fault diagnostics, and technical support in industrial environments.</p>
+          <p>I like getting inside a system end to end — from sensor, to signal, to a dashboard someone can actually read — and making it reliable. I'm motivated to contribute to industrial process optimization and the reliability of automated equipment.</p>
+          <span class="location">Based in Boumaïza, Skikda, Algeria</span>
+        </div>
+        <ul class="edu-list reveal">
+          <li class="edu-item">
+            <span class="edu-meta">SEPT 2023 – JUN 2025</span>
+            <h3>M2 — Embedded Systems Electronics</h3>
+            <p>Université Badji Mokhtar, Annaba. Thesis: IoT-based health monitoring system (ESP32, ECG/heart-rate sensors, InfluxDB, Grafana).</p>
+          </li>
+          <li class="edu-item">
+            <span class="edu-meta">SEPT 2020 – JUN 2023</span>
+            <h3>Bachelor's — Electronics</h3>
+            <p>Université Badji Mokhtar, Annaba. Designed and programmed a line-following robot (Arduino, L298N, IR sensors, DC motors).</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">EXPERIENCE</p>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="tl-date">JUL 2025 – AUG 2025</span>
+          <h3>Seasonal Machine Operator — Barrel Separation Line</h3>
+          <span class="tl-org">Agrodiv, Boumaïza, Skikda</span>
+          <ul>
+            <li>Operated an industrial barrel-separation machine on the production line.</li>
+            <li>Kept the line running smoothly and continuously to support packaging efficiency.</li>
+            <li>Applied safety and hygiene standards rigorously on the shop floor.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-date">JUL 2022 – AUG 2024 · 3 SEASONS</span>
+          <h3>Seasonal Production Worker</h3>
+          <span class="tl-org">Groupe Amor Benamor (CAB), Boumaïza, Skikda</span>
+          <ul>
+            <li>Took part in packaging and labeling operations for food products.</li>
+            <li>Kept the production area clean and organized.</li>
+            <li>Worked as part of a team to hit daily production targets.</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-date">SEPT 2019 – JUN 2022</span>
+          <h3>Independent IT Technician</h3>
+          <span class="tl-org">Self-employed, Azzaba, Skikda</span>
+          <ul>
+            <li>Installed, configured, and maintained desktop computers and software.</li>
+            <li>Diagnosed and repaired hardware faults.</li>
+            <li>Provided technical support and troubleshooting for end users.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">PROJECTS / RESEARCH</p>
+        <h2>Selected work</h2>
+      </div>
+      <div class="project-grid">
+        <div class="project-card reveal">
+          <span class="project-tag">MASTER'S THESIS</span>
+          <h3>IoT-Based Health Monitoring System</h3>
+          <p>Designed a real-time patient monitoring system built around an ESP32, acquiring ECG and heart-rate signals from wearable sensors and streaming them into InfluxDB for storage and Grafana for live dashboard visualization.</p>
+          <div class="stack">
+            <span class="chip">ESP32</span>
+            <span class="chip">ECG Sensors</span>
+            <span class="chip">InfluxDB</span>
+            <span class="chip">Grafana</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <span class="project-tag">BACHELOR'S PROJECT</span>
+          <h3>Line-Following Robot</h3>
+          <p>Designed and programmed an autonomous line-following robot using infrared sensors for path detection and an L298N driver to control the DC motors in real time.</p>
+          <div class="stack">
+            <span class="chip">Arduino</span>
+            <span class="chip">L298N</span>
+            <span class="chip">IR Sensors</span>
+            <span class="chip">DC Motors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">SKILLS</p>
+        <h2>Toolkit</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-module reveal">
+          <h3>EMBEDDED SYSTEMS &amp; IOT</h3>
+          <div class="stack">
+            <span class="chip">ESP32</span>
+            <span class="chip">Arduino</span>
+            <span class="chip">InfluxDB</span>
+            <span class="chip">Grafana</span>
+            <span class="chip">ECG / Heart-Rate Sensors</span>
+          </div>
+        </div>
+        <div class="skill-module reveal">
+          <h3>ELECTRONICS &amp; AUTOMATION</h3>
+          <div class="stack">
+            <span class="chip">Control System Programming</span>
+            <span class="chip">Fault Diagnostics</span>
+            <span class="chip">Instrumentation</span>
+          </div>
+        </div>
+        <div class="skill-module reveal">
+          <h3>INDUSTRIAL ENVIRONMENT</h3>
+          <div class="stack">
+            <span class="chip">Machine Setup</span>
+            <span class="chip">Quality Control</span>
+            <span class="chip">HSE Standards</span>
+            <span class="chip">Production Teamwork</span>
+          </div>
+        </div>
+        <div class="skill-module reveal">
+          <h3>COMPUTING &amp; SUPPORT</h3>
+          <div class="stack">
+            <span class="chip">PC Maintenance</span>
+            <span class="chip">Networking</span>
+            <span class="chip">Software Installation</span>
+            <span class="chip">User Support</span>
+          </div>
+        </div>
+        <div class="skill-module reveal">
+          <h3>LANGUAGES</h3>
+          <div class="stack">
+            <span class="chip">Arabic — Native</span>
+            <span class="chip">English — Conversational</span>
+            <span class="chip">French — Conversational</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">CONTACT</p>
+        <h2>Let's talk</h2>
+      </div>
+      <div class="contact-box reveal">
+        <p style="color:var(--text-muted); max-width:360px;">Open to opportunities in embedded systems, IoT, and industrial automation. Reach out any time.</p>
+        <div class="contact-links">
+          <a href="mailto:sadallahabdelmounaim@gmail.com">
+            <span class="label">Email</span>
+            sadallahabdelmounaim@gmail.com
+          </a>
+          <a href="tel:+213664041325">
+            <span class="label">Phone</span>
+            +213 (0)664 041 325
+          </a>
+          <a href="#top" style="pointer-events:none;">
+            <span class="label">Location</span>
+            Boumaïza, Skikda, Algeria
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Abdelmounaim Sadallah — Built with a signal and a soldering iron.
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
